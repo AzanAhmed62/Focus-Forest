@@ -15,5 +15,16 @@
 .externalNativeBuild
 .cxx
 local.properties
-.env
+
+# Android signing material
+*.jks
+*.keystore
+key.properties
+my-upload-key.jks
 debug.keystore
+
+# Local secrets
+/.env
+.env
+.env.*
+!.env.example
