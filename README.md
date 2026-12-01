@@ -21,7 +21,7 @@ Focus Forest is a strictly offline, local-first native Android digital wellness 
 
 - **Application ID**: `com.azanahmed.focusforest`
 - **Build Namespace**: `com.azanahmed.focusforest` (source packages live under `com/azanahmed/focusforest/`)
-- **Min / Compile / Target SDK**: API 26 / API 36 / API 36
+- **Min / Compile / Target SDK**: API 26 / API 36.1 / API 36
 - **Java / Kotlin Toolchain**: Java 17 bytecode target, JDK 21 for Gradle/tests/CI, Kotlin 2.2.10, AGP 9.1.1, Gradle 9.3.1, Room 2.7.0 (KSP schema export)
 
 ## Build & Verification
@@ -29,12 +29,16 @@ Focus Forest is a strictly offline, local-first native Android digital wellness 
 The repository ships a genuine Gradle wrapper (Gradle 9.3.1 with the official distribution checksum). Use JDK 21:
 
 ```bash
-JAVA_HOME=/opt/jdk-21 ./gradlew :app:testDebugUnitTest --no-daemon -Djava.awt.headless=true
-JAVA_HOME=/opt/jdk-21 ./gradlew :app:lintDebug --no-daemon -Djava.awt.headless=true
-JAVA_HOME=/opt/jdk-21 ./gradlew :app:assembleDebug --no-daemon -Djava.awt.headless=true
+JAVA_HOME=/opt/jdk-21 ./gradlew clean test lint assembleDebug --no-build-cache
 ```
 
-Phase 0.5 local verification (JDK 21, committed Gradle 9.3.1 wrapper, `clean` + `--no-build-cache`): **62/62 JVM + Robolectric tests passed**, lint completed with **0 errors / 64 warnings** (dependency-update and pre-existing resource hygiene only), and a debug APK was assembled at **20,675,293 bytes** with SHA-256 `f4c48097ed03d61177b927f6c781b2e0f5b93d96f21cc172e0adee82d6fc7617`. See the [Phase 0.5 report](docs/PHASE_0_5_REPORT.md) for exact results, readiness classifications, and verification limits. CI is configured for `main`, `phase-0.2/**`, `phase-0.3/**`, `phase-0.4/**`, and `phase-0.5/**`, but was not pushed or re-run remotely in this phase.
+The final Phase 0.6 verification used the same sequence with
+`JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64` (JDK 21.0.12.1). The committed wrapper is
+required; do not substitute a system Gradle.
+
+Phase 0.5 local verification (JDK 21, committed Gradle 9.3.1 wrapper, `clean` + `--no-build-cache`): **62/62 JVM + Robolectric tests passed**, lint completed with **0 errors / 64 warnings** (dependency-update and pre-existing resource hygiene only), and a debug APK was assembled at **20,675,293 bytes** with SHA-256 `f4c48097ed03d61177b927f6c781b2e0f5b93d96f21cc172e0adee82d6fc7617`. See the [Phase 0.5 report](docs/PHASE_0_5_REPORT.md) for exact results, readiness classifications, and verification limits. The pushed Phase 0.5 branch is verified at `d804df5`; GitHub Actions run [45047253364](https://github.com/AzanAhmed62/Focus-Forest/actions/runs/45047253364) completed successfully.
+
+Phase 0.6 added a physical API 30 validation pass on a **secondary Android user (user 10)** of the OnePlus 6T, leaving user 0 untouched. Executed checks include fresh install, onboarding, update install over existing data, a real Room v2 → v3 upgrade, start/pause/resume, screen lock/background, process death, force-stop distinction, completion/reward-once, API 30 background completion notification, Usage Access deny/grant/revoke, CSV export and share preview, full wipe, font scaling/display size, landscape, split-screen, theme modes, and a performance baseline. Real defects were fixed for large-font header/`Open` clipping, bottom-nav label wrapping, in-process background completion notifications, and CSV share `ClipData`/preview grants. The final clean no-cache run on JDK 21.0.12.1 passed **62/62 tests**, lint **0 errors / 63 warnings**, and assembled a **20,675,293-byte** debug APK with SHA-256 `6a6b4c4580f86276b8e2d1bf90341c46654424b9d41e7bbfa188b336a805f254`; the installed copy on user 10 matched that hash. Gitleaks 8.30.1 found **0 leaks** in the working tree and **0 leaks across 29 commits**; signing material is ignored and no keystore or credential is tracked. The CI trigger now includes `phase-0.6/**`. Remaining gaps are honest: TalkBack/Switch Access, physical audio, Doze/reboot, timer/chain edge cases, several notification scenarios, API 26/API 36, tablet widths, some UI checks, CPU/battery profiling, raster asset licensing (`ASSET-01`), and Phase 0.6 remote CI (branch not pushed). See the [Phase 0.6 report](docs/PHASE_0_6_REPORT.md), [device matrix](docs/PHASE_0_6_DEVICE_MATRIX.md), and [third-party notices](docs/THIRD_PARTY_NOTICES.md) for the exact status.
 
 ## Privacy & Optional Usage Access
 
@@ -44,9 +48,10 @@ Phase 0.5 local verification (JDK 21, committed Gradle 9.3.1 wrapper, `clean` + 
 
 ## Known Limitations & Roadmap
 
-- Physical API 36 device/emulator QA is still unavailable in this environment. Phase 0.2 device QA was performed on a OnePlus 6T running Android 11 / API 30; Phase 0.3, 0.4, and 0.5 logic is covered by JVM/Robolectric tests, not by a new physical run.
-- TalkBack behavior is not claimed as verified. The focus countdown exposes an explicit spoken duration, the forest exposes a non-visual summary, and new controls carry labels, but a full TalkBack/font-scale pass remains a device task.
-- On-device migration from a real Phase 0.4 install, multi-form-factor layout QA, Doze/reboot recovery, and CSV share-sheet behavior remain deferred device checks.
+- Physical API 30 QA is now executed on secondary user 10 (fresh install, migration, timer/recovery, notification, Usage Access, CSV, wipe, font/display, landscape/split-screen, themes, performance baseline). Physical API 36 and API 26 QA remain unavailable in this environment.
+- TalkBack and Switch Access behavior is not claimed as verified. The focus countdown exposes an explicit spoken duration, the forest exposes a non-visual summary, and controls carry labels, but the gesture/speech and switch-navigation passes remain device tasks.
+- Audio audibility/focus/route behavior, Doze, reboot recovery, rapid-tap/chain edge cases, clock/timezone changes, notification reminders/quiet hours/channel disable, CSV no-target chooser, tablet/320dp layouts, 150% font scale, and all paid skins remain deferred device checks.
+- The onboarding illustration and launcher art have no documented provenance/license (`ASSET-01`). They were not silently removed; the owner must confirm rights or replace them before a public release.
 - Cloud sync, social challenge rooms, and Google Play Billing entitlements are intentionally deferred to a future server-backed phase. Any such work must first satisfy [Future Backend Boundaries](docs/FUTURE_BACKEND_BOUNDARIES.md); the current app remains local-only.
 
 See the detailed project documentation:
@@ -63,5 +68,9 @@ See the detailed project documentation:
 - [Phase 0.5 Baseline](docs/PHASE_0_5_BASELINE.md)
 - [Forest Economy](docs/FOREST_ECONOMY.md)
 - [Phase 0.5 Forest Experience & Product Polish Report](docs/PHASE_0_5_REPORT.md)
+- [Phase 0.6 Baseline](docs/PHASE_0_6_BASELINE.md)
+- [Phase 0.6 Device & Validation Matrix](docs/PHASE_0_6_DEVICE_MATRIX.md)
+- [Phase 0.6 Device, Accessibility & Release-Readiness Report](docs/PHASE_0_6_REPORT.md)
+- [Third-Party Notices](docs/THIRD_PARTY_NOTICES.md)
 - [Future Backend Boundaries](docs/FUTURE_BACKEND_BOUNDARIES.md)
 

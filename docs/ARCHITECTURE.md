@@ -64,6 +64,33 @@ Focus Forest follows single-Activity MVVM with manual constructor dependency inj
 - Forest artwork is deterministic for persisted tree ids and static by default; reduced-motion settings disable decorative motion, and no infinite background animation runs.
 - Room is version 3 with genuine, non-destructive `MIGRATION_1_2` and `MIGRATION_2_3` migrations; no destructive fallback is registered.
 
+## Phase 0.6 Reliability and Device-Validation Notes
+
+Phase 0.6 made no architectural change to the timer, Room schema, reward authority,
+permissions, or dependencies. It closed four device-observed defects and one test race:
+
+- **In-process background completion:** when the UI ticker finishes a session while the
+  process is alive but not foreground, the scheduled completion worker sees no active
+  timer. `FocusViewModel` therefore posts the completion notification itself after a
+  non-duplicate completion; worker-only and process-death completion remain unchanged.
+  The reward authority is still the single idempotency boundary.
+- **CSV share grants:** `CsvExporter.buildShareCsvIntent` sets `ClipData` on the share
+  intent in addition to `EXTRA_STREAM` and `FLAG_GRANT_READ_URI_PERMISSION`, so API 30+
+  share-sheet previews and receiving apps get a valid temporary grant. The provider
+  remains non-exported and cache-only.
+- **Large-text layout:** the Today header and in-progress session row use weighted
+  children and explicit max-lines/ellipsis so the greeting, Settings gear, and `Open`
+  action remain usable at large font/display sizes. Bottom-nav labels are single-line and
+  may ellipsize at extreme scales; icons and content descriptions remain.
+- **Test teardown:** `ForestScreenTest` waits for the visible equip confirmation before
+  closing its in-memory Room database, preventing an asynchronous transaction from
+  leaking an uncaught exception.
+- **Real upgrade and wipe:** the v2 → v3 migration and the full local-data wipe were
+  executed on secondary user 10 of the physical API 30 device. The data-preservation
+  invariants are documented in [PHASE_0_6_REPORT.md](PHASE_0_6_REPORT.md).
+
+No network permission, account, backend, or new persistent table was introduced.
+
 ## Future Backend Boundary
 
 Focus Forest currently has no backend, accounts, or network permission. Any future server-backed feature must preserve the local-first guarantees documented in [FUTURE_BACKEND_BOUNDARIES.md](FUTURE_BACKEND_BOUNDARIES.md).

@@ -92,3 +92,38 @@ advertising component, or Room schema change.
   data; only documented starter routines/categories may be re-seeded after onboarding.
 - **No device or remote verification is claimed** for privacy behavior in this phase; see
   [PHASE_0_5_REPORT.md](PHASE_0_5_REPORT.md).
+
+## Phase 0.6 Privacy Review
+
+Phase 0.6 added no permission, network dependency, account, SDK, remote analytics,
+advertising component, or Room schema change. The privacy-relevant work was verification
+and defect repair, not new collection.
+
+- **Real migration stays local**: the v2 → v3 upgrade was executed on secondary Android
+  user 10 of the physical device. Profile, goal, XP, streak, forest, and theme were read
+  from the local database only; no network permission exists. XP stayed 50 immediately
+  after the upgrade, so migration did not re-credit rewards.
+- **CSV share grants are still cache-only**: `CsvExporter.buildShareCsvIntent` now adds
+  `ClipData` so API 30+ share-sheet previews and receiving apps get a temporary read grant.
+  The `FileProvider` remains non-exported and exposes only `cache/exports/`; no raw file
+  path is shared, and the export is created only on explicit user action.
+- **Usage Access was exercised without inventing data**: denied/unavailable, grant
+  (`Monitored (0)`), and revoke were verified on user 10. No observed app names or usage
+  totals are included in share text, and no fabricated usage is shown when access is
+  absent.
+- **Full wipe was device-executed**: `Delete All Local Data` returned the app to
+  onboarding, reset the profile/goal/intention, removed posted notifications, cancelled
+  user-10 work/alarms, deleted cached exports by code path, and produced an empty
+  Today/Forest/Challenges/Insights/History after re-onboarding. User 0's app and data were
+  checked and remained intact. Notification channels remain registered as OS
+  configuration and are reused; they contain no user content beyond channel names.
+- **Notification content is local and user-visible**: the completion alert includes the
+  session type, completed minutes, XP, and seeds. It is posted only when the user enabled
+  notifications and is subject to quiet hours; it is not sent anywhere.
+- **Raster asset licensing remains open**: the onboarding illustration and launcher art
+  are shipped locally but have no documented provenance/license (`ASSET-01`). This is a
+  release blocker, not a runtime data-flow issue.
+
+The per-row device status is in
+[PHASE_0_6_DEVICE_MATRIX.md](PHASE_0_6_DEVICE_MATRIX.md); the readiness assessment and
+remaining blockers are in [PHASE_0_6_REPORT.md](PHASE_0_6_REPORT.md).

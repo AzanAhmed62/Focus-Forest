@@ -373,3 +373,27 @@ No push, force-push, reset, history rewrite, or merge was performed.
   remain intentionally out of scope.
 - Dependency and Compose/Material upgrades remain deferred to avoid an incompatible
   toolchain change in a polish phase.
+
+## 13. Post-Push Addendum (Added by Phase 0.6)
+
+Sections 1–12 above are the historical Phase 0.5 report and were written before the
+branch was pushed. This addendum records the later remote state without rewriting those
+results.
+
+- The branch was pushed to
+  `origin/phase-0.5/forest-experience-and-product-polish` at
+  `d804df5825ede9e40ac7f38de45577c4744acc88` (`d804df5`).
+- GitHub verified the branch is seven commits ahead of Phase 0.4
+  (`f9847b570533a6d68b4a0c379af2137f1c24dd16`) and zero commits behind.
+- The push-triggered **Android CI** run
+  [`45047253364`](https://github.com/AzanAhmed62/Focus-Forest/actions/runs/45047253364)
+  completed with conclusion **success**.
+  - Event: `push`; head SHA: `d804df5`.
+  - Job: `Build, test, lint and assemble`.
+  - Started: 2026-11-22T17:03:25Z; completed: 2026-11-22T17:10:04Z.
+- The historical statement that remote CI had not been run was accurate at the time of
+  writing. It is superseded only by this addendum; the local build, test, lint, and APK
+  evidence in sections 7 remains unchanged.
+- Phase 0.6 later added `phase-0.6/**` to the same workflow trigger and hardened
+  `.gitignore` for signing material. Those changes are documented in
+  [PHASE_0_6_REPORT.md](PHASE_0_6_REPORT.md).
