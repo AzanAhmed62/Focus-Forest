@@ -20,6 +20,7 @@ import com.azanahmed.focusforest.domain.model.FocusRoutine
 import com.azanahmed.focusforest.domain.model.SessionStatus
 import com.azanahmed.focusforest.domain.model.SessionType
 import com.azanahmed.focusforest.domain.model.validation
+import com.azanahmed.focusforest.notifications.NotificationHelper
 import com.azanahmed.focusforest.notifications.SessionCompletionWorker
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -31,6 +32,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.Instant
 import java.util.UUID
 
 data class FocusUiState(
@@ -817,6 +819,14 @@ class FocusViewModel(
             )
             val updatedChain = continuation.chain
 
+            // The timer ticker can finish a session while the app process is alive in the
+            // background. The scheduled worker then sees no active timer, so this path must
+            // post the completion alert itself; otherwise notifications only ever appear
+            // after process death.
+            if (!outcome.duplicateSuppressed && !isAppForeground) {
+                notifySessionCompleted(outcome)
+            }
+
             if (continuation.nextTimer != null) {
                 val next = continuation.nextTimer
                 _uiState.update {
@@ -875,6 +885,28 @@ class FocusViewModel(
         } finally {
             completingSessionId = null
         }
+    }
+
+    private suspend fun notifySessionCompleted(outcome: SessionCompletionOutcome) {
+        val prefs = container.preferencesDataStore.notificationPreferences.first()
+        val nowTime = Instant.ofEpochMilli(container.clockProvider.nowWallClockMs())
+            .atZone(container.clockProvider.zoneId())
+            .toLocalTime()
+        val session = outcome.session
+        val title = "${session.sessionType.displayName} complete"
+        val body = if (session.sessionType.isBreak) {
+            "Restorative ${session.completedMinutes}m break finished."
+        } else {
+            "You finished ${session.completedMinutes} minutes " +
+                "(+${session.xpAwarded} XP, +${session.seedsAwarded} seeds)."
+        }
+        NotificationHelper.showSessionCompletedNotification(
+            context = appContext,
+            title = title,
+            body = body,
+            prefs = prefs,
+            nowTime = nowTime
+        )
     }
 
     override fun onCleared() {

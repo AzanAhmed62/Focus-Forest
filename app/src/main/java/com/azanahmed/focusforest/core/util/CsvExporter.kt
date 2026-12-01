@@ -1,5 +1,6 @@
 package com.azanahmed.focusforest.core.util
 
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -95,6 +96,10 @@ object CsvExporter {
             type = "text/csv"
             putExtra(Intent.EXTRA_STREAM, uri)
             putExtra(Intent.EXTRA_SUBJECT, title)
+            // Android 11+ grants read access through ClipData. EXTRA_STREAM alone leaves
+            // the system share sheet unable to preview the file and makes grants fragile
+            // for some receiving apps.
+            clipData = ClipData.newRawUri(title, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
     }

@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -168,6 +169,9 @@ class ForestScreenTest {
         assertTrue("Locked environments must route to the shop", openedShop)
 
         composeRule.onNodeWithTag("forest_environment_env_emerald_clearing").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodes(hasText("Grove setting updated.")).fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("forest_lazy_column")
             .performScrollToNode(hasTestTag("forest_decoration_deco_stone_lantern"))

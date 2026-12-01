@@ -1,6 +1,8 @@
 package com.azanahmed.focusforest.data
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -325,6 +327,14 @@ class PersistenceAndExportTest {
 
         val csvStats = CsvExporter.buildDailyStatsCsv(focusRepo.allDailyStats.first())
         assertTrue(csvStats.contains("25"))
+
+        val shareIntent = CsvExporter.buildShareCsvIntent(
+            Uri.parse("content://com.azanahmed.focusforest.fileprovider/exports/sessions.csv"),
+            "Focus Forest Sessions"
+        )
+        assertEquals("text/csv", shareIntent.type)
+        assertTrue(shareIntent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
+        assertEquals(1, shareIntent.clipData?.itemCount)
 
         val shareText = ShareFormatter.formatSessionShareText(outcome.session, 1, 1)
         assertTrue(shareText.contains("Pomodoro"))
