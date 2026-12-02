@@ -188,14 +188,19 @@ app or service under its own security practices.
 You are responsible for protecting access to your unlocked device and for deciding
 whether to share exported files.
 
-## 9. Children
+## 9. Children and intended audience
 
-Focus Forest is a general-audience productivity app. `[OWNER ACTION REQUIRED: confirm
-whether the app is directed to children, state the minimum age, and add any
-jurisdiction-specific children's privacy wording required for the target markets.]`
+Focus Forest is a productivity and focus-management app intended for adults aged 18 and
+over, including adult learners, university students, and working professionals. It is
+not designed, marketed, or directed to children under 13, and children are not an
+intended audience. The publisher's Google Play target-audience declaration is intended
+to select **Ages 18 and over** only.
 
-Focus Forest does not knowingly collect personal information from anyone, including
-children, because it does not transmit personal information off the device.
+The app does not require an account or transmit personal information to the publisher.
+However, local on-device processing and any user-initiated CSV export are still described
+in this policy. If the intended audience or marketing changes to include minors or
+children, the publisher must reassess applicable child-privacy laws, Google Play's
+Families requirements, the target-audience declaration, and this policy before release.
 
 ## 10. International users
 
