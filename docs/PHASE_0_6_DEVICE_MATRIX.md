@@ -28,7 +28,7 @@ were checked after the secondary-user work.
 | BLD-05 | Debug APK | Host | `./gradlew clean assembleDebug --no-build-cache` | APK assembles | 20,675,293 bytes; SHA-256 `6a6b4c45…a805f254`; signer `14c10d3d…4e11efc` | `app/build/outputs/apk/debug/app-debug.apk` | PASS | — | Automated |
 | CI-01 | Phase 0.5 remote CI | GitHub Actions | Inspect run `45047253364` | Push run succeeds | `completed` / `success` at `d804df5` | https://github.com/AzanAhmed62/Focus-Forest/actions/runs/45047253364 | PASS | — | Static |
 | CI-02 | Phase 0.6 workflow trigger | `.github/workflows/android-ci.yml` | Inspect branch filters | `phase-0.6/**` present; JDK 21, wrapper validation, tests, lint, assemble, artifact retained | Present | `.github/workflows/android-ci.yml` | PASS | — | Static |
-| CI-03 | Phase 0.6 remote CI | GitHub Actions | Push branch; inspect run | GitHub Actions run succeeds | Branch intentionally not pushed yet; no Phase 0.6 remote run exists | — | NOT RUN | — | Static |
+| CI-03 | Phase 0.6 remote CI | GitHub Actions | Push branch; inspect run | GitHub Actions run succeeds | Pushed; run `46678730487` completed `success` at `6015472` | [Run](https://github.com/AzanAhmed62/Focus-Forest/actions/runs/46678730487) | PASS | — | Static |
 | SEC-01 | Signing material ignored | Repository | `git check-ignore` for `*.jks`, `*.keystore`, `key.properties`, `my-upload-key.jks`, `debug.keystore` | All ignored | All ignored | `.gitignore` | PASS | — | Static |
 | SEC-02 | No tracked signing/secret files | Repository | `git ls-files` pattern review | None tracked | None tracked | Git index | PASS | — | Static |
 | SEC-03 | Working-tree secret scan | Repository | Gitleaks 8.30.1 `detect` | No leaks | 0 findings | `/tmp/opencode/gitleaks-worktree.json` | PASS | — | Automated |
@@ -166,15 +166,26 @@ excluded.
 
 | Status | Count |
 | :--- | ---: |
-| PASS | 56 |
+| PASS | 57 |
 | FAIL (release asset licensing, `ASSET-01`) | 1 |
 | BLOCKED (hardware/emulator unavailable) | 7 |
-| NOT RUN (not executed) | 31 |
+| NOT RUN (not executed) | 30 |
 | NOT APPLICABLE | 0 |
 | **Total matrix rows** | **95** |
 
-The physical API 30 matrix was executed on secondary user 10. API 26, API 36, tablet
-widths, Doze, reboot, audio, TalkBack/Switch Access, rapid-tap/chain edge cases, and
-several notification scenarios remain unexecuted. No blocked or not-run row is reported
-as passed. See [PHASE_0_6_REPORT.md](PHASE_0_6_REPORT.md) for the readiness assessment and
-[PHASE_0_6_BASELINE.md](PHASE_0_6_BASELINE.md) for the pre-validation environment audit.
+> **Phase 0.7 update:** `CI-03` is now PASS after the verified push and run
+> `46678730487`. `ASSET-01` was resolved in Phase 0.7 by replacing the unresolved rasters
+> with original vector artwork and removing the legacy launcher PNGs. The Phase 0.6
+> `FAIL` row is retained as historical evidence; the current release-asset status is
+> recorded in [PHASE_0_7_RELEASE_CANDIDATE_REPORT.md](PHASE_0_7_RELEASE_CANDIDATE_REPORT.md)
+> and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The physical API 30 matrix was executed on secondary user 10. At the close of Phase 0.6,
+API 26, API 36, tablet widths, Doze, reboot, audio, TalkBack/Switch Access,
+rapid-tap/chain edge cases, and several notification scenarios remained unexecuted.
+Phase 0.7 subsequently executed Doze completion, reboot recovery, ambient audio focus,
+and a basic TalkBack journey on API 30. API 26/API 36, tablet widths, Switch Access,
+rapid-tap/chain cases, and several notification scenarios remain unexecuted. No blocked
+or not-run row is reported as passed. See [PHASE_0_6_REPORT.md](PHASE_0_6_REPORT.md) for
+the readiness assessment and [PHASE_0_6_BASELINE.md](PHASE_0_6_BASELINE.md) for the
+pre-validation environment audit.

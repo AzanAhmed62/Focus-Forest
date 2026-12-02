@@ -92,22 +92,25 @@ No empty or misleading commit was created.
 | :--- | :--- |
 | Workflow | `Android CI` / `.github/workflows/android-ci.yml` |
 | Phase 0.5 run ID | `45047253364` |
-| URL | https://github.com/AzanAhmed62/Focus-Forest/actions/runs/45047253364 |
+| Phase 0.5 URL | https://github.com/AzanAhmed62/Focus-Forest/actions/runs/45047253364 |
+| Phase 0.5 head SHA | `d804df5825ede9e40ac7f38de45577c4744acc88` |
+| Phase 0.6 run ID | `46678730487` |
+| Phase 0.6 URL | https://github.com/AzanAhmed62/Focus-Forest/actions/runs/46678730487 |
+| Phase 0.6 head SHA | `60154722097beb33f09e008e674ec945865af772` |
 | Event | `push` |
-| Head SHA | `d804df5825ede9e40ac7f38de45577c4744acc88` |
 | Job | `Build, test, lint and assemble` |
-| Result | `completed` / `success` |
-| Started | 2026-11-22T17:03:25Z |
-| Completed | 2026-11-22T17:10:04Z |
+| Phase 0.6 result | `completed` / `success` |
+| Phase 0.6 started | 2026-12-01T15:24:40Z |
+| Phase 0.6 duration | 6m49s |
 
-`gh` is not installed; the result was read from the public GitHub Actions API. The
-historical Phase 0.5 report's statement that remote CI had not been run was true when
-written; it is superseded by a post-push addendum without rewriting its historical build
-results.
+The Phase 0.6 branch is pushed, and the push-triggered workflow completed successfully
+at the exact final commit recorded above. The earlier draft of this report correctly
+said the branch had not yet been pushed; it was updated after the push and after the run
+was inspected with `gh run view`. A successful local build is still not treated as a
+substitute for remote CI; the run above is the remote evidence.
 
-The Phase 0.6 workflow trigger includes `phase-0.6/**`. The Phase 0.6 branch has **not
-been pushed**, so there is no Phase 0.6 remote run to report. A successful local build is
-not equivalent to remote CI.
+The Phase 0.7 workflow trigger includes `phase-0.7/**`; the Phase 0.7 result is recorded
+in [PHASE_0_7_RELEASE_CANDIDATE_REPORT.md](PHASE_0_7_RELEASE_CANDIDATE_REPORT.md).
 
 ## 4. Toolchain
 
@@ -504,12 +507,15 @@ production keystore was requested.
 | AndroidX/Compose/Room/WorkManager/Kotlin/coroutines/serialization | Apache 2.0; text saved in `docs/licenses/APACHE-2.0.txt` |
 | Material Icons | Apache 2.0 (via AndroidX Material Icons) |
 | Audio | None; procedural synthesis |
-| `img_onboarding_forest.jpg` | **Provenance/license not documented** |
-| `ic_launcher_art.jpg` and derived launcher PNGs | **Provenance/license not documented** |
+| `img_onboarding_forest.jpg` | **Provenance/license not documented; replaced and removed in Phase 0.7** |
+| `ic_launcher_art.jpg` and derived launcher PNGs | **Provenance/license not documented; replaced and removed in Phase 0.7** |
 
-The two raster images are actively used by onboarding and the launcher. They were not
-silently deleted. The project owner must confirm their rights or replace them before a
-public release. This is release blocker `ASSET-01`.
+At the time of Phase 0.6, the two raster images were actively used by onboarding and the
+launcher and were not silently deleted. Phase 0.7 resolved `ASSET-01` by replacing them
+with original project-authored vector artwork and removing the legacy rasters after
+verifying that nothing referenced them. See
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and
+[PHASE_0_7_RELEASE_CANDIDATE_REPORT.md](PHASE_0_7_RELEASE_CANDIDATE_REPORT.md).
 
 ## 24. Defects Found and Fixed
 
@@ -525,7 +531,7 @@ All code/test fixes are in commit `e44d5a7` (`fix: resolve Phase 0.6 device QA d
 | CSV-02 | Share-sheet preview `SecurityException` | `ClipData` added alongside `EXTRA_STREAM` and read grant | Preview opened; probe read URI; test asserts ClipData/grant |
 | TEST-01 | Forest UI test closed Room during an async equip transaction | Wait for `Grove setting updated.` snackbar before teardown | 62/62 clean run and repeated class runs |
 | LIM-01 | Nav label ellipsizes at very large font/display sizes | Accepted limitation; icon/content description retained | Documented; no page-content truncation |
-| ASSET-01 | Two raster images lack provenance/license records | Not deleted; owner action required | `docs/THIRD_PARTY_NOTICES.md`; release blocker |
+| ASSET-01 | Two raster images lack provenance/license records | Replaced with original vector artwork in Phase 0.7; legacy rasters removed | `docs/THIRD_PARTY_NOTICES.md`; resolved |
 
 No speculative changes were made to the timer, database, reward ledger, or product
 behavior. The fixes are limited to the observed UI, notification, share, and test defects.

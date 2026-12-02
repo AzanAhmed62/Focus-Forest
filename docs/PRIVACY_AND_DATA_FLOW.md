@@ -127,3 +127,26 @@ and defect repair, not new collection.
 The per-row device status is in
 [PHASE_0_6_DEVICE_MATRIX.md](PHASE_0_6_DEVICE_MATRIX.md); the readiness assessment and
 remaining blockers are in [PHASE_0_6_REPORT.md](PHASE_0_6_REPORT.md).
+
+## Phase 0.7 Privacy Review
+
+Phase 0.7 is release preparation. It added no permission, network dependency, account,
+SDK, remote analytics, advertising component, or Room schema change.
+
+- **Artwork replacement is local-only**: the onboarding and launcher artwork is now
+  project-authored vector drawables. The old raster JPEG/PNG files were removed after
+  reference checks. No image is downloaded or fetched at runtime.
+- **Play documentation matches the code**: `docs/PRIVACY_POLICY.md` and
+  `docs/PLAY_DATA_SAFETY.md` describe local-only processing, optional Usage Access,
+  notification behavior, user-initiated CSV export, and the in-app full wipe.
+- **Data Safety answer remains "no collection"**: no data is transmitted off the device
+  by the app. A user-initiated CSV share hands a copy to the app the user selects, which
+  is outside the developer's collection and sharing under Google's Data Safety guidance.
+- **Release signing is owner-controlled**: the build reads `KEYSTORE_PATH`,
+  `STORE_PASSWORD`, and `KEY_PASSWORD`; no key or password is committed. The signed AAB
+  is blocked until the owner supplies an upload key.
+- **No runtime privacy behavior changed**: the existing timer, Usage Access consent,
+  notification, export, and wipe implementations are unchanged in Phase 0.7.
+
+The release-candidate readiness assessment is in
+[PHASE_0_7_RELEASE_CANDIDATE_REPORT.md](PHASE_0_7_RELEASE_CANDIDATE_REPORT.md).

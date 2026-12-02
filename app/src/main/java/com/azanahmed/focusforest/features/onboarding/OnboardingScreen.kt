@@ -236,7 +236,7 @@ private fun OnboardingTopBar(
 @Composable
 private fun OnboardingWelcomePage() {
     Image(
-        painter = painterResource(id = R.drawable.img_onboarding_forest),
+        painter = painterResource(id = R.drawable.img_onboarding_grove),
         contentDescription = "Sunlit botanical forest illustration",
         modifier = Modifier
             .fillMaxWidth()

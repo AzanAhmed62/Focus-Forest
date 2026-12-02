@@ -1,16 +1,16 @@
 # Third-Party Notices
 
-Focus Forest ships third-party software, fonts, and icons. This file records the known
-licenses and the unresolved asset-licensing items found during Phase 0.6.
+Focus Forest ships third-party software, fonts, and project-authored artwork. This file
+records the known licenses and the Phase 0.7 artwork provenance resolution.
 
 This is an engineering inventory, not legal advice. Release engineering should confirm
 the final distribution format includes the required notices and license texts.
 
 ## 1. Runtime Software
 
-The debug APK's active runtime dependency set is AndroidX/Jetpack, Kotlin, and KotlinX.
-The following components are licensed under the **Apache License, Version 2.0**. The full
-license text is in [`docs/licenses/APACHE-2.0.txt`](licenses/APACHE-2.0.txt).
+The release APK/AAB's active runtime dependency set is AndroidX/Jetpack, Kotlin, and
+KotlinX. The following components are licensed under the **Apache License, Version 2.0**.
+The full license text is in [`docs/licenses/APACHE-2.0.txt`](licenses/APACHE-2.0.txt).
 
 | Component | Version | License |
 | :--- | :--- | :--- |
@@ -39,7 +39,7 @@ ship.
 
 ## 2. Test-Only Software
 
-These are not packaged in the application APK. They are listed for repository and CI
+These are not packaged in the application APK/AAB. They are listed for repository and CI
 transparency.
 
 | Component | Version | License |
@@ -66,7 +66,7 @@ full OFL text and the upstream copyright notice for each font are included in
 | `app/src/main/res/font/jetbrains_mono.ttf` | JetBrains Mono | Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono) | [`OFL-JetBrainsMono.txt`](licenses/OFL-JetBrainsMono.txt) |
 
 OFL 1.1 requires that each copy of the Font Software contain the above copyright notice
-and the license. The repository now contains both. Release engineering must ensure the
+and the license. The repository contains both. Release engineering must ensure the
 notices and OFL text are included in the distributed release artifact or its accompanying
 documentation, not only in the source repository.
 
@@ -77,29 +77,43 @@ files are used as provided by their upstream projects.
 
 - Material Icons exposed through AndroidX Compose Material Icons are licensed under
   Apache 2.0.
-- Project-authored vector drawables (launcher foreground/background, notification icon,
-  and UI illustrations) are part of the Focus Forest project.
+- The notification icon (`app/src/main/res/drawable/ic_stat_focus_forest.xml`) is
+  project-authored vector artwork.
+- The adaptive launcher XML resources and the Phase 0.7 launcher artwork are
+  project-authored; see section 5.
 - No third-party icon pack beyond AndroidX Material Icons was identified.
 
-## 5. Raster Artwork — Unresolved
+## 5. Original Project Artwork — Phase 0.7
 
-| Asset | Use | Status |
-| :--- | :--- | :--- |
-| `app/src/main/res/drawable/img_onboarding_forest.jpg` | Onboarding illustration | **No provenance or license record found** |
-| `app/src/main/res/drawable/ic_launcher_art.jpg` | Adaptive launcher foreground art | **No provenance or license record found** |
-| `app/src/main/res/mipmap-*/ic_launcher*.png` | Legacy launcher icons | Derived from the launcher art; same unresolved provenance |
+The previously unresolved raster artwork was replaced during Phase 0.7. The replacement
+files were created specifically for Focus Forest using original geometric/vector
+composition. No stock image, downloaded asset, third-party illustration, or generated
+image dataset was used.
 
-The files contain no embedded copyright, artist, generator, or license metadata, and the
-repository history does not document their source. They are actively used by the product,
-so they were not silently deleted during Phase 0.6.
+| Asset | Use | Authorship and provenance | Rights status |
+| :--- | :--- | :--- | :--- |
+| `app/src/main/res/drawable/ic_launcher_background.xml` | Adaptive launcher background (gradient) | Original Focus Forest vector, authored for Phase 0.7 | Project artwork; no third-party rights identified |
+| `app/src/main/res/drawable/ic_launcher_foreground.xml` | Adaptive launcher foreground (sun and pine grove) | Original Focus Forest vector, authored for Phase 0.7 | Project artwork; no third-party rights identified |
+| `app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml` and `ic_launcher_round.xml` | Adaptive launcher composition | Project-authored XML referencing the two vectors above | Project artwork |
+| `app/src/main/res/drawable/img_onboarding_grove.xml` | Onboarding grove illustration | Original Focus Forest vector, authored for Phase 0.7 | Project artwork; no third-party rights identified |
+| `docs/store-assets/play-store-icon-512.png` | Play Store listing icon (512 × 512) | Locally rasterized from the original launcher vectors | Project artwork |
+| `docs/store-assets/play-store-feature-graphic-1024x500.png` | Play Store feature graphic (1024 × 500) | Locally composed from the original vector artwork and bundled OFL fonts | Project artwork; fonts remain under OFL 1.1 |
 
-**Release action required:** the project owner must either:
+The Phase 0.7 artwork is original to this repository. The project owner should confirm
+the legal copyright holder name used in the Play listing and any copyright registration
+or assignment records; that is a business/legal record, not a third-party license.
 
-1. provide a documented license or ownership record for these images, or
-2. replace them with original or clearly licensed artwork before a public release.
+### Removed assets
 
-Until then, redistribution rights for these raster assets are unverified. This is
-recorded as release blocker `ASSET-01`.
+The following files were removed from the distribution after verifying that no remaining
+resource or source reference used them:
+
+- `app/src/main/res/drawable/img_onboarding_forest.jpg`
+- `app/src/main/res/drawable/ic_launcher_art.jpg`
+- `app/src/main/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher*.png`
+
+They are no longer part of the app. Their previous unresolved provenance is retained in
+the Phase 0.6 reports as history, but they are not distributed by Focus Forest 1.0.0.
 
 ## 6. Audio
 
@@ -109,11 +123,16 @@ sample, loop, or recording to attribute.
 
 ## 7. Attribution in the App
 
-The current debug build does not contain a dedicated open-source licenses screen. The
-notices and license texts are repository documentation. Before a public release,
-release engineering should decide whether to ship them as an in-app licenses screen, a
-documentation bundle, or another distribution-appropriate notice mechanism. This is a
-release-engineering task, not a Phase 0.6 product feature.
+The app does not currently include a dedicated open-source licenses screen. The notices
+and license texts are repository documentation.
+
+`[OWNER ACTION REQUIRED: before public production, decide whether to ship the Apache 2.0
+and OFL notices as an in-app licenses screen, a documentation bundle, or another
+distribution-appropriate mechanism. This is a release-engineering decision, not a
+Phase 0.7 product feature.]`
+
+For Google Play internal testing, the owner should confirm that the tester distribution
+format satisfies the applicable notice requirements before inviting external testers.
 
 ## 8. Verification Limits
 
@@ -121,4 +140,5 @@ release-engineering task, not a Phase 0.6 product feature.
 - License families were identified from the upstream projects and their standard
   licenses; this inventory does not replace a legal review.
 - No network, analytics, ads, billing, or cloud SDK is present in the runtime graph.
-- The raster artwork remains the only known unresolved licensing item.
+- The Phase 0.7 artwork is project-authored; no third-party raster license remains
+  unresolved for the files listed in section 5.

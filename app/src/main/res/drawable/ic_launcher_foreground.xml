@@ -1,8 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:width="66dp"
-        android:height="66dp"
-        android:drawable="@drawable/ic_launcher_art"
-        android:gravity="center" />
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Original Focus Forest launcher mark: a warm sun behind a small pine grove. -->
+    <path
+        android:fillColor="#FFF0C98A"
+        android:pathData="M42,37 A12,12 0 1,1 66,37 A12,12 0 1,1 42,37 Z" />
+    <path
+        android:fillColor="#FF163B2B"
+        android:pathData="M20,82 Q54,76 88,82 L88,88 L20,88 Z" />
+    <path
+        android:fillColor="#FF8FC7A6"
+        android:pathData="M34,62 L42,80 L26,80 Z" />
+    <path
+        android:fillColor="#FFD8C39B"
+        android:pathData="M33,78 h2 v6 h-2 z" />
+    <path
+        android:fillColor="#FF8FC7A6"
+        android:pathData="M74,66 L82,82 L66,82 Z" />
+    <path
+        android:fillColor="#FFD8C39B"
+        android:pathData="M73,80 h2 v5 h-2 z" />
+    <path
+        android:fillColor="#FFD8C39B"
+        android:pathData="M51,72 h6 v12 h-6 z" />
+    <path
+        android:fillColor="#FF8FC7A6"
+        android:pathData="M54,28 L68,52 L40,52 Z" />
+    <path
+        android:fillColor="#FFB7E4C7"
+        android:pathData="M54,40 L72,64 L36,64 Z" />
+    <path
+        android:fillColor="#FFD8F3DC"
+        android:pathData="M54,52 L76,78 L32,78 Z" />
+</vector>

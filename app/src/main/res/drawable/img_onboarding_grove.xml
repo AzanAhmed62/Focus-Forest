@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="720dp"
+    android:height="380dp"
+    android:viewportWidth="720"
+    android:viewportHeight="380">
+    <!-- Original Focus Forest onboarding artwork: a quiet, sunlit grove. -->
+    <path android:pathData="M0,0h720v380h-720z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="0"
+                android:startY="0"
+                android:endX="0"
+                android:endY="380">
+                <item android:offset="0" android:color="#FFF9F6EE" />
+                <item android:offset="0.62" android:color="#FFE8F3E2" />
+                <item android:offset="1" android:color="#FFD8F3DC" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FFF2C879"
+        android:pathData="M514,105 A46,46 0 1,1 606,105 A46,46 0 1,1 514,105 Z" />
+    <path
+        android:fillColor="#14FFF2D0"
+        android:pathData="M560,105 L70,380 L230,380 Z" />
+    <path
+        android:fillColor="#10FFF2D0"
+        android:pathData="M560,105 L300,380 L390,380 Z" />
+    <path
+        android:fillColor="#FFBFE3C9"
+        android:pathData="M0,250 Q120,180 250,238 T500,232 T720,244 L720,380 L0,380 Z" />
+    <path
+        android:fillColor="#FF8FC7A6"
+        android:pathData="M0,292 Q150,228 310,278 T540,274 T720,286 L720,380 L0,380 Z" />
+    <path
+        android:fillColor="#FF2D6A4F"
+        android:pathData="M0,332 Q180,300 360,328 T720,326 L720,380 L0,380 Z" />
+    <path
+        android:fillColor="#FF6B4F35"
+        android:pathData="M294,300 h12 v54 h-12 z" />
+    <path
+        android:fillColor="#FF1B4332"
+        android:pathData="M300,90 L360,190 L240,190 Z" />
+    <path
+        android:fillColor="#FF245A43"
+        android:pathData="M300,150 L390,270 L210,270 Z" />
+    <path
+        android:fillColor="#FF2D6A4F"
+        android:pathData="M300,215 L420,330 L180,330 Z" />
+    <path
+        android:fillColor="#FF5C4432"
+        android:pathData="M506,270 h8 v58 h-8 z" />
+    <path
+        android:fillColor="#FF245A43"
+        android:pathData="M510,160 L555,235 L465,235 Z" />
+    <path
+        android:fillColor="#FF2D6A4F"
+        android:pathData="M510,210 L575,300 L445,300 Z" />
+    <path
+        android:fillColor="#FF35795B"
+        android:pathData="M510,260 L595,342 L425,342 Z" />
+    <path
+        android:fillColor="#FFE6D8BF"
+        android:pathData="M137,292 h6 v48 h-6 z" />
+    <path
+        android:fillColor="#FFA8D8B8"
+        android:pathData="M143,244 A28,28 0 1,1 142.9,244 Z" />
+    <path
+        android:fillColor="#FFB7E4C7"
+        android:pathData="M118,268 A22,22 0 1,1 117.9,268 Z" />
+    <path
+        android:fillColor="#FFC9EBD3"
+        android:pathData="M156,272 A18,18 0 1,1 155.9,272 Z" />
+    <path
+        android:fillColor="#FFF2D18B"
+        android:pathData="M202,182 A4,4 0 1,1 202.1,182 Z" />
+    <path
+        android:fillColor="#FFF2D18B"
+        android:pathData="M432,150 A3,3 0 1,1 432.1,150 Z" />
+    <path
+        android:fillColor="#FFF2D18B"
+        android:pathData="M622,220 A4,4 0 1,1 622.1,220 Z" />
+    <path
+        android:fillColor="#FFF2D18B"
+        android:pathData="M92,242 A3,3 0 1,1 92.1,242 Z" />
+    <path
+        android:fillColor="#22FFFFFF"
+        android:pathData="M0,346 Q180,318 360,342 T720,340 L720,356 Q540,332 360,354 T0,362 Z" />
+    <path
+        android:fillColor="#FF1B4332"
+        android:pathData="M40,372 L46,352 L52,372 Z" />
+    <path
+        android:fillColor="#FF1B4332"
+        android:pathData="M660,370 L666,348 L672,370 Z" />
+    <path
+        android:fillColor="#FF1B4332"
+        android:pathData="M360,374 L366,356 L372,374 Z" />
+</vector>
