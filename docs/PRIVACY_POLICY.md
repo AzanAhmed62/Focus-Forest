@@ -1,8 +1,8 @@
 # Focus Forest Privacy Policy
 
-**Effective date:** `[OWNER ACTION REQUIRED: insert effective date, e.g. YYYY-MM-DD]`
-**Publisher:** `[OWNER ACTION REQUIRED: insert the legal publisher name that will appear in Google Play]`
-**Contact:** `[OWNER ACTION REQUIRED: insert a monitored privacy contact email address]`
+**Effective date:** 2026-12-03
+**Publisher:** Azan Ahmed
+**Contact:** aizenkhaan@gmail.com
 
 Focus Forest is an Android focus timer and digital-wellness app published under the
 application ID `com.azanahmed.focusforest`.
@@ -10,16 +10,12 @@ application ID `com.azanahmed.focusforest`.
 This policy explains what information Focus Forest handles, where it is stored, and what
 choices you have. It describes the app as built for its first Google Play release.
 
-> **Owner note:** the bracketed placeholders above and the items marked
-> `[OWNER ACTION REQUIRED]` must be completed before this policy is published. This
-> document is not legal advice; the publisher should obtain legal review for its
-> jurisdiction before publishing.
 
 ## 1. The short version
 
 - Focus Forest works without an account.
-- Focus Forest has **no Internet permission**. It does not send your data to the
-  developer or to any third party.
+- Focus Forest has **no Internet permission** and does not transmit your data to the developer or its servers.
+- If you explicitly export a CSV and choose another app in Android's share sheet, that app receives the file you chose to share.
 - There are **no ads, analytics, crash-reporting SDKs, trackers, or cloud sync**.
 - Your profile, focus history, notes, routines, rewards, and forest progress are stored
   only on your device.
@@ -89,10 +85,10 @@ and shares it through a non-exported `FileProvider` with the app you select in t
 Android share sheet. You can delete the cache by exporting again, clearing app storage,
 or using **Delete All Local Data**.
 
-## 3. Information Focus Forest does not collect
+## 3. Network collection and sharing
 
-Focus Forest does not collect, transmit, sell, or share personal information with the
-developer or third parties. In particular, the app has:
+Focus Forest does not collect data off the device or transmit data to the developer or a
+developer-operated server. In particular, the app has:
 
 - no `INTERNET` permission and no `ACCESS_NETWORK_STATE` permission in its merged
   manifest;
@@ -102,6 +98,13 @@ developer or third parties. In particular, the app has:
   access;
 - no advertising identifier access;
 - no server or backend that receives app data.
+
+The CSV export feature is different: when you deliberately start an export and select a
+receiving app in Android's share sheet, Focus Forest provides that app with the CSV file
+through Android's temporary, read-only content URI permission. This is a transfer you
+specifically initiate and direct. The receiving app or service may process or retain the
+copy under its own terms and privacy policy. Focus Forest does not make this transfer
+silently or automatically, and cannot control copies after you share them.
 
 Android, Google Play, and your device manufacturer may independently collect
 diagnostic, installation, or usage information under their own privacy policies. That
@@ -142,8 +145,11 @@ user-initiated action:
 
 Once you share a file with another app or service, that recipient's own privacy policy
 and retention practices apply. Focus Forest cannot control or delete copies that you
-have shared. Shareable milestone text contains only focus milestones, streaks, and tree
-counts; it does not include notes, reflections, or observed app-usage data.
+have shared. The transfer occurs only after your explicit export/share action and your
+selection of a receiving app. The exported CSV contains focus-session and/or daily
+summary fields described in the app's export feature; it does not include observed
+app-usage data. Shareable milestone text contains only focus milestones, streaks, and
+tree counts; it does not include notes, reflections, or observed app-usage data.
 
 ## 7. Retention and deletion
 
@@ -175,8 +181,9 @@ and digital-wellbeing controls.
 Focus Forest stores data in Android's app-private sandbox. The app does not add a
 separate database password or end-to-end encryption layer. Your device's operating
 system, screen lock, and storage encryption protect the data at rest to the extent they
-are enabled and working. Because the app has no network permission, there is no
-developer-operated server, transmission path, or cloud account to secure.
+are enabled and working. Because the app has no network permission, there is no developer-operated server or
+cloud account to secure. A CSV that you deliberately share is handled by the receiving
+app or service under its own security practices.
 
 You are responsible for protecting access to your unlocked device and for deciding
 whether to share exported files.
@@ -192,9 +199,10 @@ children, because it does not transmit personal information off the device.
 
 ## 10. International users
 
-Because Focus Forest does not transmit personal information to the developer, there is
-no international transfer of personal data by the app. Google Play's own processing is
-governed by Google's policies.
+Focus Forest does not transmit personal information to the developer or its servers.
+If you choose a receiving app or service that processes data outside your country, that
+recipient's own international data-handling practices and privacy policy apply. Google
+Play's own processing is governed by Google's policies.
 
 ## 11. Changes to this policy
 
@@ -206,12 +214,12 @@ listing and, where appropriate, in the app.
 
 Questions about this policy or Focus Forest's local data handling:
 
-`[OWNER ACTION REQUIRED: insert publisher legal name]`
-`[OWNER ACTION REQUIRED: insert monitored contact email address]`
-`[OWNER ACTION REQUIRED: insert postal address if required by the publisher's jurisdiction or Google Play]`
+**Azan Ahmed**
+
+**Email:** aizenkhaan@gmail.com
 
 ## 13. Document history
 
 | Version | Date | Change |
 | :--- | :--- | :--- |
-| 1.0 (draft) | `[OWNER ACTION REQUIRED: insert publication date]` | Initial release-candidate privacy policy for Focus Forest 1.0.0. |
+| 1.0 | 2026-12-03 | Initial public-release policy for Focus Forest 1.0.0. |
