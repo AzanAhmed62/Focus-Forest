@@ -15,7 +15,7 @@ account owner; this document records the evidence and the recommended answers.
 
 | Play Console question | Recommended answer | Evidence |
 | :--- | :--- | :--- |
-| Does your app collect or share any of the required user data types? | **No** | The merged manifest has no `INTERNET` permission. No analytics, ads, crash-reporting, account, or cloud SDK is active. Nothing is transmitted to the developer or a third party. |
+| Does your app collect or share any of the required user data types? | **No** | The merged manifest has no `INTERNET` permission. No analytics, ads, crash-reporting, account, or cloud SDK is active. Nothing is transmitted to the developer or a developer-operated server. The only app-to-app transfer is the CSV export, which the user specifically initiates and directs by choosing a receiving app; Google's user-initiated-action exception applies when the user reasonably expects the transfer. |
 | Is all of the user data collected by your app encrypted in transit? | **Not applicable** (no data collected) | No network transmission exists. Do not answer "yes" as if a transport existed. |
 | Do you provide a way for users to request that their data be deleted? | **Yes** | **Settings → Privacy & Data → Delete All Local Data** wipes Room, DataStore, cached exports, notifications, and scheduled work. |
 | Do you commit to follow the Play Families policy? | **Not applicable** unless the owner later targets children | The app is a general-audience productivity app. Owner must confirm target audience. |
@@ -25,8 +25,9 @@ account owner; this document records the evidence and the recommended answers.
 ## 2. Data types — collection and sharing
 
 Under Google Play's Data Safety definitions, data processed only on the device and not
-sent off the device is **not collected**. Focus Forest has no capability to send data
-off the device.
+sent off the device is **not collected**. Focus Forest has no network capability and does
+not transmit data to a developer server. The CSV export does hand a file to another app
+on the device, so it must be assessed under Google's separate data-sharing rules.
 
 | Data type | Collected? | Shared? | Local use |
 | :--- | :--- | :--- | :--- |
@@ -50,18 +51,25 @@ off the device.
 
 ### User-initiated CSV export
 
-Google's Data Safety guidance treats a transfer that occurs through a specific
-user-initiated action, where the user reasonably expects the data to be shared, as out of
-scope for "sharing." Focus Forest follows that model:
+Google's current Data Safety guidance explicitly excludes a transfer from the sharing
+declaration when it is based on a specific action initiated by the user and the user
+reasonably expects the data to be shared (or the transfer is covered by a qualifying
+prominent disclosure and consent). Focus Forest's CSV flow is designed to fit the
+user-initiated-action exception:
 
-- The export starts only when the user taps the export control.
-- The app writes the CSV to its private cache.
-- Android's share sheet lets the user choose the receiving app.
-- No data is sent by Focus Forest itself; the recipient's handling is governed by the
-  recipient's policy.
+- The user taps the export control.
+- Focus Forest creates the CSV in its private cache.
+- Android's share sheet opens and the user chooses the receiving app.
+- The app grants that selected recipient temporary read access to the chosen file.
+- Focus Forest does not transmit the file to its own server or automatically send it to
+  any recipient.
 
-The worksheet therefore answers **No** for collection and sharing, while the privacy
-policy discloses the export clearly.
+On that basis, this worksheet recommends **No** for collection and **No** for sharing in
+the Data Safety summary, while the privacy policy explicitly explains the user-directed
+transfer and the recipient's responsibility. This conclusion depends on the actual
+release UX continuing to make the export and recipient choice explicit. If the flow is
+changed to automatic transfer, background transfer, or a transfer the user would not
+reasonably expect, reassess the declaration and disclose sharing as required.
 
 If the owner later adds automatic upload, cloud sync, analytics, crash reporting, ads,
 or any SDK that transmits data, this worksheet and the privacy policy must be updated
@@ -126,7 +134,7 @@ any core feature.
 - **Financial features:** No.
 - **Health features:** No medical or health claims.
 - **News app:** No.
-- **Data safety:** No collection, no sharing, deletion available.
+- **Data safety:** No off-device collection; no separately reportable sharing for the explicit user-initiated CSV share exception; deletion available.
 - **Privacy policy URL:** `[OWNER ACTION REQUIRED: host docs/PRIVACY_POLICY.md at a public HTTPS URL and paste that URL into Play Console]`
 - **Target audience:** `[OWNER ACTION REQUIRED: select the intended age groups; confirm whether the app is child-directed]`
 - **Content rating questionnaire:** `[OWNER ACTION REQUIRED: complete in Play Console]`
