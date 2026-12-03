@@ -1,5 +1,7 @@
 package com.azanahmed.focusforest.features.settings
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -37,6 +39,9 @@ import com.azanahmed.focusforest.domain.model.UsagePermissionStatus
 import com.azanahmed.focusforest.platform.usage.AndroidUsageStatsGateway
 import com.azanahmed.focusforest.ui.components.BotanicalCard
 import com.azanahmed.focusforest.ui.components.UsageAccessDisclosureDialog
+
+private const val PRIVACY_POLICY_URL =
+    "https://azanahmed62.github.io/Focus-Forest/privacy-policy.html"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -135,6 +140,28 @@ fun PrivacyScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text("Disable Monitoring & Clear Usage Snapshots")
+                        }
+                    }
+                }
+
+                item {
+                    BotanicalCard {
+                        Text("Privacy Policy", style = MaterialTheme.typography.titleMedium)
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            "Read the full Focus Forest Privacy Policy, including details about local storage, permissions, exports, and data deletion.",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        OutlinedButton(
+                            onClick = {
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_POLICY_URL))
+                                )
+                            },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Read Full Privacy Policy")
                         }
                     }
                 }
